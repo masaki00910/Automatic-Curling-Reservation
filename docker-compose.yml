@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  reservation-bot:
+    build: .
+    container_name: reservation-bot
+    environment:
+      - TZ=Asia/Tokyo
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
+      - ./src:/app/src
+      - ./main.py:/app/main.py
+      - ./config.py:/app/config.py
+    restart: unless-stopped
+    network_mode: bridge
